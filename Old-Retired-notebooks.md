@@ -1,5 +1,3 @@
-# Old retired notebooks
-
 Here are notebooks we developed in the past that are now retired and no longer supported.
 
 | **Notebook**                                                                                                                                               | monomers | complexes | mmseqs2 | jackhmmer | templates |
