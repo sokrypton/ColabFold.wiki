@@ -1,5 +1,4 @@
-# OLD retired notebooks
-| Notebooks                                                                                                                                        | monomers | complexes | mmseqs2 | jackhmmer | templates |
+| OLD retired notebooks                                                                                                                                      | monomers | complexes | mmseqs2 | jackhmmer | templates |
 | :----------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- | ------- | --------- | --------- |
 | [RoseTTAFold](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/RoseTTAFold.ipynb)                                          | Yes      | No        | Yes     | No        | No        |
 | [AlphaFold2_advanced](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/beta/AlphaFold2_advanced.ipynb)                     | Yes      | Yes       | Yes     | Yes       | No        |
