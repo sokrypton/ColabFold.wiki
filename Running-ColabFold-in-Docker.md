@@ -1,6 +1,6 @@
 ## Prerequisites
-- Docker should be installed on your machine.
-- NVIDIA GPU drivers and the [NVIDIA Docker toolkit](https://github.com/NVIDIA/nvidia-docker) are required for GPU support.
+- Docker or Singularity/Apptainer should be installed on your machine.
+- NVIDIA GPU drivers are required. Additionally, for Docker, install the [NVIDIA Docker toolkit](https://github.com/NVIDIA/nvidia-docker) for GPU support. This is not needed for Singularity/Apptainer.
 
 ## Installation and Setup
 
@@ -12,7 +12,11 @@
 
   In the following, we will use CUDA version 12.2.2 and ColabFold version 1.5.3. Pull the image with the following command:
   ```shell
+  # Docker
   docker pull ghcr.io/sokrypton/colabfold:1.5.3-cuda12.2.2
+
+  # Singularity (this will create a `colabfold_1.5.3-cuda12.2.2.sif` file)
+  singularity pull docker://ghcr.io/sokrypton/colabfold:1.5.3-cuda12.2.2
   ```
 - **Compatibility:** Ensure that your NVIDIA GPU drivers and CUDA version installed on your host machine are compatible with the CUDA version of the Docker image. Mismatched versions may lead to errors or suboptimal performance.
 
@@ -24,9 +28,15 @@
 1. **Run Docker Image to Download Weights:**  
    Execute the following command to start the Docker container and download the AlphaFold2 weights into your cache directory:
    ```shell
+   # Docker
    docker run --user $(id -u) -ti --rm \
      -v /local/path/to/cache:/cache:rw \
      ghcr.io/sokrypton/colabfold:1.5.3-cuda12.2.2 \
+     python -m colabfold.download
+
+   # Singularity
+   singularity run -B /local/path/to/cache:/cache \
+     colabfold_1.5.3-cuda12.2.2.sif \
      python -m colabfold.download
    ```
    This command mounts the cache directory to `/cache` for storing the downloaded weights. Weights will be stored in the `/local/path/to/cache` directory on your host machine.
@@ -41,12 +51,19 @@ Once the weights are downloaded, you can run a prediction job.
 2. **Run the Prediction:**  
    Use the command below to run the prediction. The input data should be accessible in the container, and the results will be written to the output directory:
    ```shell
+   # Docker
    docker run --user $(id -u) -ti --rm --runtime=nvidia --gpus 1 \
      -v /local/path/to/cache:/cache:rw \
      -v $(pwd):/work:rw \
      ghcr.io/sokrypton/colabfold:1.5.3-cuda12.2.2 \
      colabfold_batch /work/input_sequence.fasta /work/output
+
+   # Singularity
+   singularity run --nv \
+     -B /local/path/to/cache:/cache -B $(pwd):/work \
+     colabfold_1.5.3-cuda12.2.2.sif \
+     colabfold_batch /work/test.fa /work/output
    ```
-   - `--runtime=nvidia --gpus 1` will enable the Nvidia Docker runtime.
+   - `--runtime=nvidia --gpus 1` (Docker) or `--nv` (Singularity) will enable the Nvidia Docker runtime.
    - Replace `input_sequence.fasta` and `output` with your actual input file and desired output directory name.
    - The results will be available in the `output` directory within your current working directory on your host machine after the job is complete.
