@@ -41,12 +41,12 @@ Once the weights are downloaded, you can run a prediction job.
 2. **Run the Prediction:**  
    Use the command below to run the prediction. The input data should be accessible in the container, and the results will be written to the output directory:
    ```shell
-   docker run --user $(id -u) -ti --rm --runtime=nvidia --gpus all \
+   docker run --user $(id -u) -ti --rm --runtime=nvidia --gpus 1 \
      -v /local/path/to/cache:/cache:rw \
      -v $(pwd):/work:rw \
      ghcr.io/sokrypton/colabfold:1.5.3-cuda12.2.2 \
      colabfold_batch /work/input_sequence.fasta /work/output
    ```
-   - `--runtime=nvidia --gpus all` will enable the Nvidia Docker runtime.
+   - `--runtime=nvidia --gpus 1` will enable the Nvidia Docker runtime.
    - Replace `input_sequence.fasta` and `output` with your actual input file and desired output directory name.
    - The results will be available in the `output` directory within your current working directory on your host machine after the job is complete.
