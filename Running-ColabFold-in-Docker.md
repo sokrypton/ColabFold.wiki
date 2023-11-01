@@ -5,10 +5,16 @@
 ## Installation and Setup
 
 1. **Pull the Docker Image:**  
-   First pull the image from the GitHub container registry:
-   ```shell
-   sudo docker pull ghcr.io/sokrypton/colabfold:1.5.3-cuda12.2.2
-   ```
+
+- **Check for Latest Versions:** The latest versions of the ColabFold Docker images, including updates to ColabFold and CUDA runtime versions, can be found at [sokrypton/ColabFold Container Registry](https://github.com/sokrypton/ColabFold/pkgs/container/colabfold). This registry will provide you with a list of available tags, indicating different versions of ColabFold and their corresponding CUDA runtime environments.
+
+- **Selecting the Right Tag:** Each Docker image tag follows the format `colabfold:<colabfold_version>-cuda<cuda_version>`. Make sure to select the tag that matches the version of ColabFold you wish to use and is compatible with your CUDA runtime environment.
+
+  In the following, we will use CUDA version 12.2.2 and ColabFold version 1.5.3. Pull the image with the following command:
+  ```shell
+  docker pull ghcr.io/sokrypton/colabfold:1.5.3-cuda12.2.2
+  ```
+- **Compatibility:** Ensure that your NVIDIA GPU drivers and CUDA version installed on your host machine are compatible with the CUDA version of the Docker image. Mismatched versions may lead to errors or suboptimal performance.
 
 2. **Set Up Cache Directory:**  
    Create a directory to store the AlphaFold2 weights. This directory, referred to as the cache directory, will be reused to avoid downloading weights each time a job is run.
