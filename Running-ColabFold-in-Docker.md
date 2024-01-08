@@ -1,6 +1,6 @@
 ## Prerequisites
 - Docker or Singularity/Apptainer should be installed on your machine.
-- NVIDIA GPU drivers are required.
+- NVIDIA GPU drivers are required. Versions required according to the [JAX documentation](https://jax.readthedocs.io/en/latest/installation.html#nvidia-gpu): "We recommend installing the newest driver available from NVIDIA, but the driver must be version >= 525.60.13 for CUDA 12 and >= 450.80.02 for CUDA 11". However, we recommend to always use the latest driver.
 - For Docker, install the [NVIDIA Docker toolkit](https://github.com/NVIDIA/nvidia-docker) for GPU support. This is not needed for Singularity/Apptainer.
 
 ## Installation and Setup
