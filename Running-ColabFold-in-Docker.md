@@ -22,7 +22,7 @@
 - **Compatibility:** Ensure that your NVIDIA GPU drivers and CUDA version installed on your host machine are compatible with the CUDA version of the Docker image. Mismatched versions may lead to errors or suboptimal performance.
 
 2. **Set Up Cache Directory:**  
-   Create a directory to store the AlphaFold2 weights. This directory, referred to as the cache directory, will be reused to avoid downloading weights each time a job is run.
+   Create a directory to store the AlphaFold2 weights. This directory, referred to as the cache directory, will be reused to avoid downloading weights each time the container is run.
 
 ### Downloading AlphaFold2 Weights
 
@@ -42,9 +42,9 @@
    ```
    This command mounts the cache directory to `/cache` for storing the downloaded weights. Weights will be stored in the `/local/path/to/cache` directory on your host machine.
 
-## Running a Prediction Job
+## Running a Prediction
 
-Once the weights are downloaded, you can run a prediction job.
+Once the weights are downloaded, you can run a prediction using `colabfold_batch`.
 
 1. **Prepare Your Input Data:**  
    Place your input sequence file (e.g., `input_sequence.fasta`) in a directory on your host machine. This directory will be mounted into the Docker container.
@@ -67,4 +67,4 @@ Once the weights are downloaded, you can run a prediction job.
    ```
    - `--runtime=nvidia --gpus 1` (Docker) or `--nv` (Singularity) will enable the Nvidia Docker runtime.
    - Replace `input_sequence.fasta` and `output` with your actual input file and desired output directory name.
-   - The results will be available in the `output` directory within your current working directory on your host machine after the job is complete.
+   - The results will be available in the `output` directory within your current working directory on your host machine after the run is complete.
