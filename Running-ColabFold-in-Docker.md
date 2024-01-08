@@ -1,6 +1,7 @@
 ## Prerequisites
 - Docker or Singularity/Apptainer should be installed on your machine.
-- NVIDIA GPU drivers are required. Additionally, for Docker, install the [NVIDIA Docker toolkit](https://github.com/NVIDIA/nvidia-docker) for GPU support. This is not needed for Singularity/Apptainer.
+- NVIDIA GPU drivers are required.
+- For Docker, install the [NVIDIA Docker toolkit](https://github.com/NVIDIA/nvidia-docker) for GPU support. This is not needed for Singularity/Apptainer.
 
 ## Installation and Setup
 
