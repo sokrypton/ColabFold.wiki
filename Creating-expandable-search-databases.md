@@ -37,7 +37,6 @@ mmseqs createdb "INPUT.fasta" seqdb
 # Without a high coverage, we might lose a domain in the representative sequence and then not be able to find the domain in any of the members anymore, since we always first need to match the cluster representative
 mmseqs cluster seqdb clu tmp --min-seq-id 0.3 -c 0.8
 
-mmseqs tsv2db NEW_TSV clu --output-dbtype 6
 mmseqs align seqdb seqdb clu aln -a
 mmseqs result2profile seqdb seqdb aln prof
 mmseqs profile2consensus prof scratch/cons
