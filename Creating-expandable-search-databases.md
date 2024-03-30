@@ -20,7 +20,7 @@ mmseqs tsv2db NEW_TSV clu --output-dbtype 6
 # disable E-value threshold with -e inf, accept everything that was clustered
 mmseqs align seqdb seqdb clu aln -a -e inf
 mmseqs result2profile seqdb seqdb aln prof
-mmseqs profile2consensus prof scratch/cons
+mmseqs profile2consensus prof cons
 DBNAME=GIVE_THIS_A_GOOOD_NAME
 mmseqs prefixid cons ${DBNAME}.tsv --tsv --threads 1
 mmseqs prefixid seqdb ${DBNAME}_seq.tsv --tsv --threads 1
@@ -40,7 +40,7 @@ mmseqs cluster seqdb clu tmp --min-seq-id 0.3 -c 0.8
 # disable E-value threshold with -e inf, accept everything that was clustered
 mmseqs align seqdb seqdb clu aln -a -e inf
 mmseqs result2profile seqdb seqdb aln prof
-mmseqs profile2consensus prof scratch/cons
+mmseqs profile2consensus prof cons
 DBNAME=GIVE_THIS_A_GOOOD_NAME
 mmseqs prefixid cons ${DBNAME}.tsv --tsv --threads 1
 mmseqs prefixid seqdb ${DBNAME}_seq.tsv --tsv --threads 1
