@@ -1,4 +1,4 @@
-# Starting with an existing clustering:
+# Starting with an existing clustering
 ```
 mmseqs createdb "INPUT.fasta" seqdb
 
@@ -30,7 +30,7 @@ DBDIR=YOUR_FINAL_DB_DIR
 mmseqs tsv2exprofiledb ${DBNAME} ${DBDIR}/${DBNAME}
 ```
 
-# Starting from scratch:
+# Starting from scratch
 ```
 mmseqs createdb "INPUT.fasta" seqdb
 
