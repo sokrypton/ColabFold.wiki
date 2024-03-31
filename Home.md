@@ -4,7 +4,7 @@
 
 Easy to use protein structure and complex prediction.
 
-# Using ColabFold locally with `colabfold_search` and `colabfold_batch`
+# Local MSA generation
 
 ## `colabfold_search`
 
