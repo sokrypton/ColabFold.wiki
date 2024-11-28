@@ -1,4 +1,5 @@
-# change log
+# Change Log 
+## v1.5.0
 ### Models
 One of the major updates in v1.5.0 is integrating AlphaFold v2.3.1 into ColabFold. This introduces a new fine-tuned model from Deepmind for multimer modeling. We enable this by default.
 * `--model-type=` specify which model to use. 
