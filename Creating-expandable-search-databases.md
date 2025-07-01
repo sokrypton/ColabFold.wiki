@@ -27,6 +27,7 @@ mmseqs prefixid seqdb ${DBNAME}_seq.tsv --tsv --threads 1
 mmseqs prefixid seqdb_h ${DBNAME}_h.tsv --tsv --threads 1
 mmseqs prefixid aln ${DBNAME}_aln.tsv --tsv --threads 1
 DBDIR=YOUR_FINAL_DB_DIR
+mkdir -p ${DBDIR}
 mmseqs tsv2exprofiledb ${DBNAME} ${DBDIR}/${DBNAME}
 ```
 
@@ -47,5 +48,6 @@ mmseqs prefixid seqdb ${DBNAME}_seq.tsv --tsv --threads 1
 mmseqs prefixid seqdb_h ${DBNAME}_h.tsv --tsv --threads 1
 mmseqs prefixid aln ${DBNAME}_aln.tsv --tsv --threads 1
 DBDIR=YOUR_FINAL_DB_DIR
+mkdir -p ${DBDIR}
 mmseqs tsv2exprofiledb ${DBNAME} ${DBDIR}/${DBNAME}
 ```
