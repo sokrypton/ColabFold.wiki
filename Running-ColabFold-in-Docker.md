@@ -9,7 +9,7 @@
 
 - **Check for Latest Versions:** The latest versions of the ColabFold Docker images, including updates to ColabFold and CUDA runtime versions, can be found at [sokrypton/ColabFold Container Registry](https://github.com/sokrypton/ColabFold/pkgs/container/colabfold). This registry will provide you with a list of available tags, indicating different versions of ColabFold and their corresponding CUDA runtime environments.
 
-- **Selecting the Right Tag:** Each Docker image tag follows the format `colabfold:<colabfold_version>-cuda<cuda_version>`. Make sure to select the tag that matches the version of ColabFold you wish to use and is compatible with your CUDA runtime environment.
+- **Selecting the Right Tag:** Each Docker image tag follows the format `colabfold:<colabfold_version>-cuda<cuda_version>`. Make sure to select the tag that matches the version of ColabFold you wish to use and is compatible with your CUDA driver.
 
   In the following, we will use CUDA 12 and ColabFold version 1.6.0. Pull the image with the following command:
   ```shell
