@@ -11,13 +11,13 @@
 
 - **Selecting the Right Tag:** Each Docker image tag follows the format `colabfold:<colabfold_version>-cuda<cuda_version>`. Make sure to select the tag that matches the version of ColabFold you wish to use and is compatible with your CUDA runtime environment.
 
-  In the following, we will use CUDA version 12.2.2 and ColabFold version 1.5.5. Pull the image with the following command:
+  In the following, we will use CUDA 12 and ColabFold version 1.6.0. Pull the image with the following command:
   ```shell
   # Docker
-  docker pull ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2
+  docker pull ghcr.io/sokrypton/colabfold::1.6.0-cuda12
 
-  # Singularity (this will create a `colabfold_1.5.5-cuda12.2.2.sif` file)
-  singularity pull docker://ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2
+  # Singularity (this will create a `colabfold_1.6.0-cuda12.sif` file)
+  singularity pull docker://ghcr.io/sokrypton/colabfold::1.6.0-cuda12
   ```
 - **Compatibility:** Ensure that your NVIDIA GPU drivers and CUDA version installed on your host machine are compatible with the CUDA version of the Docker image. Mismatched versions may lead to errors or suboptimal performance.
 
@@ -32,12 +32,12 @@
    # Docker
    docker run --user $(id -u) -ti --rm \
      -v /local/path/to/cache:/cache:rw \
-     ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2 \
+     ghcr.io/sokrypton/colabfold:1.6.0-cuda12 \
      python -m colabfold.download
 
    # Singularity
    singularity run -B /local/path/to/cache:/cache \
-     colabfold_1.5.5-cuda12.2.2.sif \
+     colabfold_1.6.0-cuda12.sif \
      python -m colabfold.download
    ```
    This command mounts the cache directory to `/cache` for storing the downloaded weights. Weights will be stored in the `/local/path/to/cache` directory on your host machine.
@@ -56,13 +56,13 @@ Once the weights are downloaded, you can run a prediction using `colabfold_batch
    docker run --user $(id -u) -ti --rm --runtime=nvidia --gpus 1 \
      -v /local/path/to/cache:/cache:rw \
      -v $(pwd):/work:rw \
-     ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2 \
+     ghcr.io/sokrypton/colabfold:1.6.0-cuda12 \
      colabfold_batch /work/input_sequence.fasta /work/output
 
    # Singularity
    singularity run --nv \
      -B /local/path/to/cache:/cache -B $(pwd):/work \
-     colabfold_1.5.5-cuda12.2.2.sif \
+     colabfold_1.6.0-cuda12.sif \
      colabfold_batch /work/test.fa /work/output
    ```
    - `--runtime=nvidia --gpus 1` (Docker) or `--nv` (Singularity) will enable the Nvidia Docker runtime.
