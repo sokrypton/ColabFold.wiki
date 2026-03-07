@@ -14,10 +14,10 @@
   In the following, we will use CUDA 12 and ColabFold version 1.6.0. Pull the image with the following command:
   ```shell
   # Docker
-  docker pull ghcr.io/sokrypton/colabfold::1.6.0-cuda12
+  docker pull ghcr.io/sokrypton/colabfold:1.6.0-cuda12
 
   # Singularity (this will create a `colabfold_1.6.0-cuda12.sif` file)
-  singularity pull docker://ghcr.io/sokrypton/colabfold::1.6.0-cuda12
+  singularity pull docker://ghcr.io/sokrypton/colabfold:1.6.0-cuda12
   ```
 - **Compatibility:** Ensure that your NVIDIA GPU drivers and CUDA version installed on your host machine are compatible with the CUDA version of the Docker image. Mismatched versions may lead to errors or suboptimal performance.
 
